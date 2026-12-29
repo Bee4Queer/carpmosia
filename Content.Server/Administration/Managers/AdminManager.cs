@@ -84,114 +84,114 @@ namespace Content.Server.Administration.Managers
         public void DeAdmin(ICommonSession session)
         {
             return;
-            if (!_admins.TryGetValue(session, out var reg))
-            {
-                throw new ArgumentException($"Player {session} is not an admin");
-            }
+            // if (!_admins.TryGetValue(session, out var reg))
+            // {
+            //     throw new ArgumentException($"Player {session} is not an admin");
+            // }
 
-            if (!reg.Data.Active)
-            {
-                return;
-            }
+            // if (!reg.Data.Active)
+            // {
+            //     return;
+            // }
 
-            _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-de-admin-message", ("exAdminName", session.Name)));
-            _chat.DispatchServerMessage(session, Loc.GetString("admin-manager-became-normal-player-message"));
+            // _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-de-admin-message", ("exAdminName", session.Name)));
+            // _chat.DispatchServerMessage(session, Loc.GetString("admin-manager-became-normal-player-message"));
 
-            UpdateDatabaseDeadminnedState(session, true);
-            reg.Data.Active = false;
+            // UpdateDatabaseDeadminnedState(session, true);
+            // reg.Data.Active = false;
 
-            SendPermsChangedEvent(session);
-            UpdateAdminStatus(session);
+            // SendPermsChangedEvent(session);
+            // UpdateAdminStatus(session);
         }
 
         private async void UpdateDatabaseDeadminnedState(ICommonSession player, bool newState)
         {
             return;
-            try
-            {
-                // NOTE: This function gets called if you deadmin/readmin from a transient admin status.
-                // (e.g. loginlocal)
-                // In which case there may not be a database record.
-                // The DB function handles this scenario fine, but it's worth noting.
-                await _dbManager.UpdateAdminDeadminnedAsync(player.UserId, newState);
-            }
-            catch (Exception)
-            {
-                _sawmill.Error("Failed to save deadmin state to database for {Admin}", player.UserId);
-            }
+            // try
+            // {
+            //     // NOTE: This function gets called if you deadmin/readmin from a transient admin status.
+            //     // (e.g. loginlocal)
+            //     // In which case there may not be a database record.
+            //     // The DB function handles this scenario fine, but it's worth noting.
+            //     await _dbManager.UpdateAdminDeadminnedAsync(player.UserId, newState);
+            // }
+            // catch (Exception)
+            // {
+            //     _sawmill.Error("Failed to save deadmin state to database for {Admin}", player.UserId);
+            // }
         }
 
         public void Stealth(ICommonSession session)
         {
             return;
-            if (!_admins.TryGetValue(session, out var reg))
-            {
-                throw new ArgumentException($"Player {session} is not an admin");
-            }
+            // if (!_admins.TryGetValue(session, out var reg))
+            // {
+            //     throw new ArgumentException($"Player {session} is not an admin");
+            // }
 
-            if (reg.Data.Stealth)
-                return;
+            // if (reg.Data.Stealth)
+            //     return;
 
-            var playerData = session.ContentData()!;
-            playerData.Stealthed = true;
-            reg.Data.Stealth = true;
+            // var playerData = session.ContentData()!;
+            // playerData.Stealthed = true;
+            // reg.Data.Stealth = true;
 
-            _chat.DispatchServerMessage(session, Loc.GetString("admin-manager-stealthed-message"));
-            _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-de-admin-message", ("exAdminName", session.Name)), AdminFlags.Stealth);
-            _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-enable-stealth", ("stealthAdminName", session.Name)), flagWhitelist: AdminFlags.Stealth);
+            // _chat.DispatchServerMessage(session, Loc.GetString("admin-manager-stealthed-message"));
+            // _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-de-admin-message", ("exAdminName", session.Name)), AdminFlags.Stealth);
+            // _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-enable-stealth", ("stealthAdminName", session.Name)), flagWhitelist: AdminFlags.Stealth);
         }
 
         public void UnStealth(ICommonSession session)
         {
             return;
-            if (!_admins.TryGetValue(session, out var reg))
-            {
-                throw new ArgumentException($"Player {session} is not an admin");
-            }
+            // if (!_admins.TryGetValue(session, out var reg))
+            // {
+            //     throw new ArgumentException($"Player {session} is not an admin");
+            // }
 
-            if (!reg.Data.Stealth)
-                return;
+            // if (!reg.Data.Stealth)
+            //     return;
 
-            var playerData = session.ContentData()!;
-            playerData.Stealthed = false;
-            reg.Data.Stealth = false;
+            // var playerData = session.ContentData()!;
+            // playerData.Stealthed = false;
+            // reg.Data.Stealth = false;
 
-            _chat.DispatchServerMessage(session, Loc.GetString("admin-manager-unstealthed-message"));
-            _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-re-admin-message", ("newAdminName", session.Name)), flagBlacklist: AdminFlags.Stealth);
-            _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-disable-stealth", ("exStealthAdminName", session.Name)), flagWhitelist: AdminFlags.Stealth);
+            // _chat.DispatchServerMessage(session, Loc.GetString("admin-manager-unstealthed-message"));
+            // _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-re-admin-message", ("newAdminName", session.Name)), flagBlacklist: AdminFlags.Stealth);
+            // _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-disable-stealth", ("exStealthAdminName", session.Name)), flagWhitelist: AdminFlags.Stealth);
         }
 
         public void ReAdmin(ICommonSession session)
         {
             return;
-            if (!_admins.TryGetValue(session, out var reg))
-            {
-                throw new ArgumentException($"Player {session} is not an admin");
-            }
+            // if (!_admins.TryGetValue(session, out var reg))
+            // {
+            //     throw new ArgumentException($"Player {session} is not an admin");
+            // }
 
-            if (reg.Data.Active)
-            {
-                return;
-            }
+            // if (reg.Data.Active)
+            // {
+            //     return;
+            // }
 
-            _chat.DispatchServerMessage(session, Loc.GetString("admin-manager-became-admin-message"));
+            // _chat.DispatchServerMessage(session, Loc.GetString("admin-manager-became-admin-message"));
 
-            UpdateDatabaseDeadminnedState(session, false);
-            reg.Data.Active = true;
+            // UpdateDatabaseDeadminnedState(session, false);
+            // reg.Data.Active = true;
 
-            if (!reg.Data.Stealth)
-            {
-                _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-re-admin-message", ("newAdminName", session.Name)));
-            }
-            else
-            {
-                _chat.DispatchServerMessage(session, Loc.GetString("admin-manager-stealthed-message"));
-                _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-re-admin-message",
-                    ("newAdminName", session.Name)), flagWhitelist: AdminFlags.Stealth);
-            }
+            // if (!reg.Data.Stealth)
+            // {
+            //     _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-re-admin-message", ("newAdminName", session.Name)));
+            // }
+            // else
+            // {
+            //     _chat.DispatchServerMessage(session, Loc.GetString("admin-manager-stealthed-message"));
+            //     _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-re-admin-message",
+            //         ("newAdminName", session.Name)), flagWhitelist: AdminFlags.Stealth);
+            // }
 
-            SendPermsChangedEvent(session);
-            UpdateAdminStatus(session);
+            // SendPermsChangedEvent(session);
+            // UpdateAdminStatus(session);
         }
 
         public async void ReloadAdmin(ICommonSession player)
