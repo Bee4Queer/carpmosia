@@ -76,6 +76,7 @@ namespace Content.Server.GameTicking
             InitializeReplays();
 
             InitializeMetrics(); // Carpmosia-edit - Extra prometheus metrics
+            InitializeAutoSave(); // Carpmosia-edit#mapping-hack - autosaving
 
             _initialized = true;
         }

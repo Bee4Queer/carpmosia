@@ -40,11 +40,9 @@ namespace Content.Server.Administration.Managers
 
         public event Action<AdminPermsChangedEventArgs>? OnPermsChanged;
 
-        public IEnumerable<ICommonSession> ActiveAdmins => _admins
-            .Where(p => p.Value.Data.Active)
-            .Select(p => p.Key);
+        public IEnumerable<ICommonSession> ActiveAdmins => _playerManager.Sessions;
 
-        public IEnumerable<ICommonSession> AllAdmins => _admins.Select(p => p.Key);
+        public IEnumerable<ICommonSession> AllAdmins => _playerManager.Sessions;
 
         private readonly AdminCommandPermissions _commandPermissions = new();
         private readonly AdminCommandPermissions _toolshedCommandPermissions = new();
@@ -53,8 +51,17 @@ namespace Content.Server.Administration.Managers
 
         public bool IsAdmin(ICommonSession session, bool includeDeAdmin = false)
         {
-            return GetAdminData(session, includeDeAdmin) != null;
+            return true;
         }
+
+        static readonly AdminData DefaultData = new AdminData
+        {
+            Flags = AdminFlags.Admin
+                    | AdminFlags.Adminchat
+                    | AdminFlags.Mapping
+                    | AdminFlags.Spawn
+                    | AdminFlags.VarEdit,
+        };
 
         public AdminData? GetAdminData(ICommonSession session, bool includeDeAdmin = false)
         {
@@ -63,7 +70,7 @@ namespace Content.Server.Administration.Managers
                 return reg.Data;
             }
 
-            return null;
+            return DefaultData;
         }
 
         public AdminData? GetAdminData(EntityUid uid, bool includeDeAdmin = false)
@@ -71,11 +78,12 @@ namespace Content.Server.Administration.Managers
             if (_playerManager.TryGetSessionByEntity(uid, out var session))
                 return GetAdminData(session, includeDeAdmin);
 
-            return null;
+            return DefaultData;
         }
 
         public void DeAdmin(ICommonSession session)
         {
+            return;
             if (!_admins.TryGetValue(session, out var reg))
             {
                 throw new ArgumentException($"Player {session} is not an admin");
@@ -98,6 +106,7 @@ namespace Content.Server.Administration.Managers
 
         private async void UpdateDatabaseDeadminnedState(ICommonSession player, bool newState)
         {
+            return;
             try
             {
                 // NOTE: This function gets called if you deadmin/readmin from a transient admin status.
@@ -114,6 +123,7 @@ namespace Content.Server.Administration.Managers
 
         public void Stealth(ICommonSession session)
         {
+            return;
             if (!_admins.TryGetValue(session, out var reg))
             {
                 throw new ArgumentException($"Player {session} is not an admin");
@@ -133,6 +143,7 @@ namespace Content.Server.Administration.Managers
 
         public void UnStealth(ICommonSession session)
         {
+            return;
             if (!_admins.TryGetValue(session, out var reg))
             {
                 throw new ArgumentException($"Player {session} is not an admin");
@@ -152,6 +163,7 @@ namespace Content.Server.Administration.Managers
 
         public void ReAdmin(ICommonSession session)
         {
+            return;
             if (!_admins.TryGetValue(session, out var reg))
             {
                 throw new ArgumentException($"Player {session} is not an admin");
@@ -328,14 +340,16 @@ namespace Content.Server.Administration.Managers
 
             var commands = new List<string>(_commandPermissions.AnyCommands);
 
-            if (_admins.TryGetValue(session, out var adminData))
+            var adminData = DefaultData;
+            if (_admins.TryGetValue(session, out var adminReg))
             {
-                msg.Admin = adminData.Data;
-
-                commands.AddRange(_commandPermissions.AdminCommands
-                    .Where(p => p.Value.Any(f => adminData.Data.HasFlag(f)))
-                    .Select(p => p.Key));
+                adminData = adminReg.Data;
             }
+            msg.Admin = adminData;
+
+            commands.AddRange(_commandPermissions.AdminCommands
+                .Where(p => p.Value.Any(f => adminData.HasFlag(f)))
+                .Select(p => p.Key));
 
             msg.AvailableCommands = commands.ToArray();
 
@@ -355,7 +369,7 @@ namespace Content.Server.Administration.Managers
             }
             else if (e.NewStatus == SessionStatus.Disconnected)
             {
-                if (_admins.Remove(e.Session, out var reg ) && _cfg.GetCVar(CCVars.AdminAnnounceLogout))
+                if (_admins.Remove(e.Session, out var reg) && _cfg.GetCVar(CCVars.AdminAnnounceLogout))
                 {
                     if (reg.Data.Stealth)
                     {
@@ -425,6 +439,8 @@ namespace Content.Server.Administration.Managers
             if (session.Status != SessionStatus.InGame)
                 return null;
 
+            result ??= (DefaultData, null, false);
+
             return result;
         }
 
@@ -487,7 +503,7 @@ namespace Content.Server.Administration.Managers
                     Active = !dbData.Deadminned,
                 };
 
-                if (dbData.Title != null  && _cfg.GetCVar(CCVars.AdminUseCustomNamesAdminRank))
+                if (dbData.Title != null && _cfg.GetCVar(CCVars.AdminUseCustomNamesAdminRank))
                 {
                     data.Title = dbData.Title;
                 }
