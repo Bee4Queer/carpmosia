@@ -1,0 +1,29 @@
+<Control xmlns:cartridges="clr-namespace:Content.Client.CartridgeLoader.Cartridges"
+                               xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                               xmlns="https://spacestation14.io" Margin="1 0 2 0">
+
+    <PanelContainer StyleClasses="BackgroundDark"></PanelContainer>
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+        <!-- Heading for chats -->
+        <BoxContainer Orientation="Horizontal">
+            <!-- <PanelContainer SetWidth="7" Margin="0 0 8 0">
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BackgroundColor="#3dd425"/>
+                </PanelContainer.PanelOverride>
+            </PanelContainer> -->
+            <Label Name="ChatName" StyleClasses="LabelHeading"/>
+            <Button Name="AddButton" Access="Public" Text="{Loc pico-chat-add-button}" HorizontalAlignment="Center"/>
+            <Button Name="RemoveButton" Access="Public" Text="{Loc pico-chat-remove-button}" HorizontalAlignment="Center"/>
+        </BoxContainer>
+        <ScrollContainer HorizontalExpand="True" VerticalExpand="True">
+                <!-- Location for messages -->
+                <GridContainer Name="ChatContainer"
+                               HorizontalExpand="True"
+                               Access="Public"
+                               Columns="2" />
+        </ScrollContainer>
+        <BoxContainer Orientation="Horizontal">
+            <LineEdit Name="MessageBox" Access="Public"/>
+        </BoxContainer>
+    </BoxContainer>
+</Control>

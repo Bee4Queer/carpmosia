@@ -1,0 +1,26 @@
+<Control xmlns:cartridges="clr-namespace:Content.Client.CartridgeLoader.Cartridges"
+                               xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                               xmlns="https://spacestation14.io" Margin="1 0 2 0">
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+        <!-- Record search bar -->
+        <BoxContainer Margin="5 5 5 10"
+                        HorizontalExpand="true"
+                        VerticalAlignment="Center">
+            <!-- Populated in constructor -->
+            <LineEdit Name="FilterText"
+                        PlaceHolder="{Loc 'pico-chat-filter-placeholder'}"
+                        HorizontalExpand="True" />
+        </BoxContainer>
+        <!-- Record listing -->
+        <BoxContainer Orientation="Vertical"
+                        Margin="10 10"
+                        MinWidth="250"
+                        MaxWidth="250"
+                        Visible="False">
+            <ScrollContainer VerticalExpand="True">
+                <ItemList Name="FilterListing" />
+                <!-- Populated when loading state -->
+            </ScrollContainer>
+        </BoxContainer>
+    </BoxContainer>
+</Control>

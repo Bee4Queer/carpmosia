@@ -1,0 +1,10 @@
+<Control xmlns:cartridges="clr-namespace:Content.Client.CartridgeLoader.Cartridges"
+                               xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                               xmlns="https://spacestation14.io" Margin="1 0 2 0">
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+        <Label Name="Sender"
+                    StyleClasses="LabelSubText" />
+        <Label Name="Message"
+                    StyleClasses="LabelSubText" />
+    </BoxContainer>
+</Control>

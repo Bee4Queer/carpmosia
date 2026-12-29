@@ -1,0 +1,11 @@
+pico-chat-printed-text = <b>{source}</b> in <b>{chat-name}</b> said \"{message}\".
+pico-chat-printed-thanks = <i>Thank you for choosing PicoChat!</i>
+pico-chat-ui-new-chat = New Chat
+pico-chat-ui-heading = Chats
+pico-chat-add-button = Add member
+pico-chat-remove-button = Remove member
+pico-chat-ui-cancel = Cancel
+pico-chat-ui-create = Create chat
+pico-chat-ui-name-label = Chat name
+pico-chat-ui-name-placeholder = Leave empty for default name
+pico-chat-filter-placeholder = User

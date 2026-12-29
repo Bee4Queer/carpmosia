@@ -1,0 +1,13 @@
+<Control xmlns="https://spacestation14.io" xmlns:system="clr-namespace:System;assembly=System.Runtime">
+    <ContainerButton Name="MainContainer"
+                  Orientation="Horizontal"
+                  SetWidth="250">
+        <BoxContainer Orientation="Vertical"
+                        VerticalExpand="True"
+                        HorizontalExpand="True"
+                        Margin="-5 0 0 0">
+            <Label Name="ChatName"
+                    StyleClasses="LabelSubText" />
+        </BoxContainer>
+    </ContainerButton>
+</Control>

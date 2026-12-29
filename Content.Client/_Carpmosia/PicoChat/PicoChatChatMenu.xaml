@@ -1,0 +1,23 @@
+<Control xmlns:cartridges="clr-namespace:Content.Client.CartridgeLoader.Cartridges"
+                               xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                               xmlns="https://spacestation14.io" Margin="1 0 2 0">
+
+    <PanelContainer StyleClasses="BackgroundDark"></PanelContainer>
+    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
+        <ScrollContainer HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer HorizontalExpand="True" VerticalExpand="True" Orientation="Vertical" Margin="8" SeparationOverride="8">
+                <!-- Heading for chats -->
+                <BoxContainer Orientation="Horizontal">
+                    <Label Name="ChatHeading" Text="{Loc 'pico-chat-ui-heading'}" StyleClasses="LabelHeading"/>
+                </BoxContainer>
+                <!-- Location for chats -->
+                <GridContainer Name="ChatContainer"
+                               HorizontalExpand="True"
+                               Access="Public"
+                               Columns="1" />
+
+                <Button Name="NewChatButton" Text="{Loc 'pico-chat-ui-new-chat'}" HorizontalAlignment="Right"/>
+            </BoxContainer>
+        </ScrollContainer>
+    </BoxContainer>
+</Control>
